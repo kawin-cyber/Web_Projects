@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            padding: 60px 30px 40px;
+            background: #1c1c1e;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 44px;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 30px 80px rgba(0, 0, 0, 0.8);
+        }
+
+        h1 {
+            color: #8e8e93;
+            font-weight: 400;
+            font-size: 15px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 64px;
+            margin: 30px 0 40px;
+            font-weight: 200;
+            color: #fff;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 4px;
+
+
+
+
+
+        }
+
+        .buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .buttons button {
+            width: 80px;
+            height: 80px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            border-radius: 50%;
+            transition: opacity 0.2s ease;
+
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .buttons button:nth-child(1) {
+            background: #1a3a2a;
+            color: #30d158;
+        }
+
+        .buttons button:nth-child(1):active {
+            background: #30d158;
+            color: #1a3a2a;
+
+        }
+
+        .buttons button:nth-child(2) {
+            background: #3a1a1a;
+            color: #ff453a;
+        }
+
+        .buttons button:nth-child(2):active {
+            background: #ff453a;
+            color: #3a1a1a;
+
+        }
+
+        .buttons button:nth-child(3) {
+            background: #3a2e1a;
+            color: #ffd60a;
+        }
+
+        .buttons button:nth-child(3):active {
+            background: #ffd60a;
+            color: #3a2e1a;
+
+        }
+
+        .buttons button:hover {
+            opacity: 0.8;
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <div class="container">
+        <h1>Digital Stopwatch</h1>
+        <h2 id="display">00:00:00.00</h2>
+        <div class="buttons">
+            <button onclick="startTimer()">Start</button>
+            <button onclick="stopTimer()">Stop</button>
+            <button onclick="resetTimer()">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        let hours = 0;
+        let minutes = 0;
+        let seconds = 0;
+        let milliseconds = 0;
+        let timer = null;
+
+        function updateDisplay() {
+            let h = hours < 10 ? "0" + hours : hours;
+            let m = minutes < 10 ? "0" + minutes : minutes;
+            let s = seconds < 10 ? "0" + seconds : seconds;
+            let ms = milliseconds < 10 ? "0" + milliseconds : milliseconds;
+
+            document.getElementById("display").innerText = h + ":" + m + ":" + s + "." + ms;
+        }
+
+        function startTimer() {
+            if (timer !== null) return;
+
+            timer = setInterval(function () {
+                milliseconds++;
+
+                if (milliseconds === 100) {
+                    milliseconds = 0;
+                    seconds++;
+                }
+
+                if (seconds === 60) {
+                    seconds = 0;
+                    minutes++;
+                }
+
+                if (minutes === 60) {
+                    minutes = 0;
+                    hours++;
+                }
+
+                updateDisplay();
+            }, 10);
+        }
+
+        function stopTimer() {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            timer = null;
+
+            hours = 0;
+            minutes = 0;
+            seconds = 0;
+            milliseconds = 0;
+
+            updateDisplay();
+        } 
+        updateDisplay();
+    </script>
+</body>
+
+</html>
