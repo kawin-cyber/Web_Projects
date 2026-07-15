@@ -21,7 +21,8 @@ A sleek, dark-themed digital stopwatch built with pure HTML, CSS, and JavaScript
 > Add a screenshot of the stopwatch here. Replace the placeholder path with your actual image.
 
 ```
-![Stopwatch Screenshot](screenshots/stopwatch.png)
+<img width="1920" height="1080" alt="stopwatch" src="https://github.com/user-attachments/assets/018c3751-37f9-4e81-972d-7422e0fb2ac9" />
+
 ```
 
 ## File Structure
